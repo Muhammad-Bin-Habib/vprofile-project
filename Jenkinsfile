@@ -28,6 +28,20 @@ stage('Code Analysis - Checkstyle') {
         sh 'mvn -B -ntp checkstyle:checkstyle'
     }
 }
+        stage('SonarCloud Analysis') {
+            steps {
+                withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
+                    sh '''
+                        mvn -B -ntp sonar:sonar \
+                        -Dsonar.host.url=https://sonarcloud.io \
+                        -Dsonar.organization=muhammad-bin-habib \
+                        -Dsonar.projectKey=Muhammad-Bin-Habib_vprofile-project \
+                        -Dsonar.token=$SONAR_TOKEN
+                    '''
+                }
+            }
+        }
+
         stage('Archive WAR') {
             steps {
                 archiveArtifacts artifacts: 'target/*.war',
