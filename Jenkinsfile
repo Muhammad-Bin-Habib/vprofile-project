@@ -23,7 +23,11 @@ pipeline {
                 sh 'mvn -B -ntp -T 1 clean package'
             }
         }
-
+stage('Code Analysis - Checkstyle') {
+    steps {
+        sh 'mvn -B -ntp checkstyle:checkstyle'
+    }
+}
         stage('Archive WAR') {
             steps {
                 archiveArtifacts artifacts: 'target/*.war',
