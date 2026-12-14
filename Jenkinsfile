@@ -32,6 +32,7 @@ stage('Code Analysis - Checkstyle') {
             steps {
                 withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
                     sh '''
+                        export SONAR_SCANNER_JAVA_OPTS="-Xms128m -Xmx512m"
                         mvn -B -ntp org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
                         -Dsonar.host.url=https://sonarcloud.io \
                         -Dsonar.organization=muhammad-bin-habib \
