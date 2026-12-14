@@ -32,7 +32,7 @@ stage('Code Analysis - Checkstyle') {
             steps {
                 withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
                     sh '''
-                        mvn -B -ntp sonar:sonar \
+                        mvn -B -ntp org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
                         -Dsonar.host.url=https://sonarcloud.io \
                         -Dsonar.organization=muhammad-bin-habib \
                         -Dsonar.projectKey=Muhammad-Bin-Habib_vprofile-project \
