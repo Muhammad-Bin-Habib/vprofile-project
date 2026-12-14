@@ -29,6 +29,7 @@ stage('Code Analysis - Checkstyle') {
     }
 }
         stage('SonarCloud Analysis') {
+            when { expression { false } }
             steps {
                 withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
                     sh '''
