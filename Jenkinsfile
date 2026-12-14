@@ -32,6 +32,8 @@ stage('Code Analysis - Checkstyle') {
             steps {
                 archiveArtifacts artifacts: 'target/*.war',
                                  fingerprint: true
+                archiveArtifacts artifacts: 'target/reports/checkstyle.html',
+                 fingerprint: true
             }
         }
     }
